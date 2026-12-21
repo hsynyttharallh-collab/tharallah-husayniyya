@@ -1,1 +1,451 @@
-index.html [generated with web_code_canvas tool]
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حسينية ثأر الله — منبرٌ للولاء ومركزٌ لنشر الخير</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-offwhite: #FAF8F3;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE6;
+      --gold-muted: #B89B5E;
+      --gold-light: #D6C296;
+      --gold-dark: #8D7440;
+      --ink: #22201C;
+      --ink-muted: #5F5A4F;
+      --border: #E5DEC9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-offwhite);
+      color: var(--ink);
+      font-family: 'Tajawal', sans-serif;
+      line-height: 1.65;
+    }
+
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 16px; }
+
+    /* 1. الشريط العلوي */
+    .topbar {
+      background: #2B261E;
+      color: var(--gold-light);
+      font-size: 13px;
+      border-bottom: 1px solid rgba(184, 155, 94, 0.35);
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 38px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-tools { display: flex; align-items: center; gap: 10px; }
+    .topbar-pill {
+      background: rgba(184, 155, 94, 0.14);
+      border: 1px solid rgba(184, 155, 94, 0.35);
+      color: var(--bg-offwhite);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    /* 2. الترويسة واللوغو الذهبي الطافي */
+    header {
+      background: var(--bg-offwhite);
+      border-bottom: 2px solid var(--gold-muted);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .logo-float {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #E6D5AE, var(--gold-muted) 65%, var(--gold-dark));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 22px rgba(141, 116, 64, 0.28);
+      animation: floatGold 4.5s ease-in-out infinite;
+      border: 2px solid var(--surface);
+      flex-shrink: 0;
+    }
+    @keyframes floatGold {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .brand-title {
+      font-family: 'Amiri', serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .brand-sub { font-size: 12px; color: var(--gold-dark); font-weight: 700; }
+
+    nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+    nav a:hover, nav a.active {
+      background: var(--surface);
+      border-color: var(--gold-muted);
+      color: var(--gold-dark);
+    }
+
+    /* 3. البانر الرئيسي */
+    .hero {
+      margin-top: 14px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold-muted);
+      background:
+        linear-gradient(90deg, rgba(34, 32, 28, 0.86) 0%, rgba(34, 32, 28, 0.55) 55%, rgba(184, 155, 94, 0.35) 100%),
+        repeating-linear-gradient(45deg, rgba(184, 155, 94, 0.08) 0 12px, transparent 12px 24px);
+      min-height: 270px;
+      display: flex;
+      align-items: center;
+      padding: 36px 32px;
+      position: relative;
+    }
+    .hero-content { max-width: 640px; color: var(--bg-offwhite); }
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-light);
+      color: var(--gold-light);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.15;
+      color: #FFFDF8;
+      margin-bottom: 8px;
+    }
+    .hero p { font-size: 20px; color: var(--gold-light); font-weight: 500; }
+
+    /* 4. شريط البطاقات السريعة (نفس ترتيب الصورة) */
+    .quick-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+    .quick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: 3px solid var(--gold-muted);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .quick-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(141, 116, 64, 0.14);
+    }
+    .quick-icon {
+      display: block;
+      font-size: 22px;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+
+    /* 5. الشبكة الرئيسية: آخر الأخبار + بانر الفعالية */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel-head {
+      background: linear-gradient(90deg, #2B261E, #463C2B);
+      color: var(--gold-light);
+      padding: 12px 16px;
+      font-family: 'Amiri', serif;
+      font-size: 21px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid var(--gold-muted);
+    }
+    .news-list { padding: 14px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .news-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .news-item:last-of-type { border-bottom: none; padding-bottom: 0; }
+    .news-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .news-date { font-size: 12px; color: var(--gold-dark); margin-top: 4px; }
+    .news-thumb {
+      width: 78px;
+      height: 54px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--gold-light);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: var(--gold-dark);
+      flex-shrink: 0;
+    }
+    .btn-outline {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-muted);
+      color: var(--gold-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .spotlight {
+      background: linear-gradient(120deg, var(--surface-soft) 0%, #EFE8D8 55%, rgba(184, 155, 94, 0.24) 100%);
+      border: 1px solid var(--gold-muted);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+    .spotlight h2 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .spotlight-sub { font-size: 20px; color: var(--gold-dark); font-weight: 700; }
+    .meta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .meta-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--gold-muted);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* 6. الصف السفلي: معرض الصور + برامجنا + أقرب الفعاليات */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 20px 0 36px;
+    }
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 14px;
+    }
+    .gallery-box {
+      aspect-ratio: 4/3;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--gold-light);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      color: var(--gold-dark);
+    }
+    .list-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .list-row {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-offwhite);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .quick-strip { grid-template-columns: repeat(3, 1fr); }
+      .main-grid, .bottom-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .quick-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>الجمعة 8 رجب الأصب 1448 هـ | 2026-01-09 م</div>
+      <div class="topbar-tools">
+        <span class="topbar-pill">بغداد - مدينة الصدر - قطاع 73</span>
+        <span>يوتيوب • واتساب • تيليغرام</span>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <div class="logo-float" aria-label="شعار حسينية ثأر الله الذهبي">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="#2B261E">
+            <path d="M12 2L9.5 6.5H14.5L12 2ZM6 11c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5v9H6v-9zm-3 9h18v2H3v-2z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">حسينية ثأر الله</div>
+          <div class="brand-sub">برعاية معتمد المرجعية الدينية</div>
+        </div>
+      </a>
+      <nav>
+        <a class="active" href="#">الرئيسية</a>
+        <a href="#news">الأخبار</a>
+        <a href="#events">الفعاليات</a>
+        <a href="#contests">المسابقات</a>
+        <a href="#programs">برامجنا</a>
+        <a href="#gallery">معرض الصور</a>
+        <a href="#about">من نحن</a>
+        <a href="#contact">اتصل بنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-badge">هوية أوف وايت وذهبي طافي</span>
+        <h1>حسينية ثأر الله</h1>
+        <p>منبرٌ للولاء .. ومركزٌ لنشر الخير</p>
+      </div>
+    </section>
+
+    <section class="quick-strip" aria-label="الأقسام السريعة">
+      <a class="quick-card" href="#contests"><span class="quick-icon">📖</span>المسابقات الفقهية</a>
+      <a class="quick-card" href="#programs"><span class="quick-icon">👥</span>برنامج تاج الوقار</a>
+      <a class="quick-card" href="#events"><span class="quick-icon">🗓️</span>الفعاليات القادمة</a>
+      <a class="quick-card" href="#gallery"><span class="quick-icon">🖼️</span>معرض الصور</a>
+      <a class="quick-card" href="#programs"><span class="quick-icon">▶️</span>مشاهدة المحاضرات</a>
+      <a class="quick-card" href="#about"><span class="quick-icon">🤲</span>أعمالنا الخيرية</a>
+    </section>
+
+    <section class="main-grid" id="news">
+      <div class="panel">
+        <div class="panel-head">📢 آخر الأخبار</div>
+        <div class="news-list">
+          <div class="news-item">
+            <div>
+              <div class="news-title">حفل التكليف ضمن برنامج تاج العفاف</div>
+              <div class="news-date">2026-01-09</div>
+            </div>
+            <div class="news-thumb">صورة خبر</div>
+          </div>
+          <div class="news-item">
+            <div>
+              <div class="news-title">إعلان نتائج المسابقة الفقهية الإلكترونية (فقه الحياة)</div>
+              <div class="news-date">2026-01-05</div>
+            </div>
+            <div class="news-thumb">تكريم</div>
+          </div>
+          <div class="news-item">
+            <div>
+              <div class="news-title">توزيع 200 مدفأة كهربائية على العوائل المحتاجة</div>
+              <div class="news-date">2026-12-14</div>
+            </div>
+            <div class="news-thumb">خيرية</div>
+          </div>
+          <a class="btn-outline" href="#events">عرض جميع الأخبار ←</a>
+        </div>
+      </div>
+
+      <div class="spotlight" id="events">
+        <div class="spotlight-sub">ضمن برنامج تاج العفاف</div>
+        <h2>حفل التكليف</h2>
+        <div class="meta-row">
+          <div class="meta-box">📅 الجمعة 8 رجب الأصب</div>
+          <div class="meta-box">🕒 الساعة 1:00 ظهراً</div>
+          <div class="meta-box">📍 حسينية ثأر الله — بغداد - مدينة الصدر - قطاع 73</div>
+        </div>
+        <div>
+          <a class="btn-outline" href="#programs">تفاصيل أكثر ←</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="panel" id="gallery">
+        <div class="panel-head">📷 معرض الصور</div>
+        <div class="gallery-strip">
+          <div class="gallery-box">مجلس 1</div>
+          <div class="gallery-box">مجلس 2</div>
+          <div class="gallery-box">ختمة 3</div>
+          <div class="gallery-box">تكريم 4</div>
+        </div>
+      </div>
+
+      <div class="panel" id="programs">
+        <div class="panel-head">★ برامجنا</div>
+        <div class="list-body">
+          <div class="list-row">برنامج تاج الوقار</div>
+          <div class="list-row">الختمة القرآنية والدرس الفقهي والعقائدي</div>
+        </div>
+      </div>
+
+      <div class="panel" id="contests">
+        <div class="panel-head">🗓️ أقرب الفعاليات</div>
+        <div class="list-body">
+          <div class="list-row">مسابقة فقه الحياة — الموسم الثاني</div>
+          <div class="list-row">مجالس إحياء الشعائر والمناسبات</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
